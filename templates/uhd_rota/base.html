@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota Diabetes + Endocrinology</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'uhd_rota/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Rota Diabetes + Endocrinology</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'timetable' %}">Timetable</a></li>
+            <li><a href="{% url 'middle_grade_rota' %}">Middle Grade Rota</a></li>
+            <li><a href="{% url 'annual_leave' %}">Annual Leave</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

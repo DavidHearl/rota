@@ -1,0 +1,136 @@
+{% extends 'uhd_rota/base.html' %}
+
+{% block content %}
+<h2>Timetable</h2>
+<a href="?edit={% if edit_mode %}false{% else %}true{% endif %}" class="button">{% if edit_mode %}Exit Edit Mode{% else %}Enter Edit Mode{% endif %}</a>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>AM</th>
+                <th>PM</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in days %}
+            <tr>
+                <td>{{ day.name }}</td>
+                <td>
+                    {% if edit_mode %}
+                    <div class="clinic-list" data-shift="{{ day.lower_name }}_am">
+                        {% for clinic in day.am_clinics %}
+                        <div class="clinic-item">
+                            <span class="clinic-pill" style="background-color: {{ clinic.color }}" data-color="{{ clinic.color }}">{{ clinic.name }}</span>
+                            <button type="button" class="delete-btn">Delete</button>
+                            <input type="hidden" name="{{ day.lower_name }}_am" value="{{ clinic.id }}">
+                        </div>
+                        {% endfor %}
+                        <select class="add-clinic">
+                            <option value="">Add Clinic</option>
+                            {% for clinic in clinics %}
+                            {% if clinic.id not in day.am_clinic_ids %}
+                            <option value="{{ clinic.id }}" data-color="{{ clinic.color }}">{{ clinic.name }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% else %}
+                    {% for clinic in day.am_clinics %}
+                    <div class="clinic-pill" style="background-color: {{ clinic.color }}">{{ clinic.name }}</div><br>
+                    {% endfor %}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if edit_mode %}
+                    <div class="clinic-list" data-shift="{{ day.lower_name }}_pm">
+                        {% for clinic in day.pm_clinics %}
+                        <div class="clinic-item">
+                            <span class="clinic-pill" style="background-color: {{ clinic.color }}" data-color="{{ clinic.color }}">{{ clinic.name }}</span>
+                            <button type="button" class="delete-btn">Delete</button>
+                            <input type="hidden" name="{{ day.lower_name }}_pm" value="{{ clinic.id }}">
+                        </div>
+                        {% endfor %}
+                        <select class="add-clinic">
+                            <option value="">Add Clinic</option>
+                            {% for clinic in clinics %}
+                            {% if clinic.id not in day.pm_clinic_ids %}
+                            <option value="{{ clinic.id }}" data-color="{{ clinic.color }}">{{ clinic.name }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% else %}
+                    {% for clinic in day.pm_clinics %}
+                    <div class="clinic-pill" style="background-color: {{ clinic.color }}">{{ clinic.name }}</div><br>
+                    {% endfor %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if edit_mode %}
+    <button type="submit" class="button">Save Changes</button>
+    {% endif %}
+    {% if edit_mode %}
+    <script>
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('add-clinic')) {
+                const select = e.target;
+                const value = select.value;
+                if (value) {
+                    const container = select.parentElement;
+                    const shift = container.dataset.shift;
+                    const option = select.querySelector(`option[value="${value}"]`);
+                    const color = option.dataset.color;
+                    const name = option.textContent;
+                    
+                    // Create clinic item
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'clinic-item';
+                    itemDiv.innerHTML = `
+                        <span class="clinic-pill" style="background-color: ${color}" data-color="${color}">${name}</span>
+                        <button type="button" class="delete-btn">Delete</button>
+                        <input type="hidden" name="${shift}" value="${value}">
+                    `;
+                    
+                    // Insert before select
+                    container.insertBefore(itemDiv, select);
+                    
+                    // Remove option from select
+                    option.remove();
+                    
+                    // Reset select
+                    select.value = '';
+                }
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete-btn')) {
+                const itemDiv = e.target.parentElement;
+                const container = itemDiv.parentElement;
+                const select = container.querySelector('.add-clinic');
+                const hidden = itemDiv.querySelector('input[type="hidden"]');
+                const value = hidden.value;
+                const span = itemDiv.querySelector('span');
+                const name = span.textContent;
+                const color = span.dataset.color;
+                
+                // Add option back to select
+                const option = document.createElement('option');
+                option.value = value;
+                option.dataset.color = color;
+                option.textContent = name;
+                select.appendChild(option);
+                
+                // Remove item
+                itemDiv.remove();
+            }
+        });
+    </script>
+    {% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'uhd_rota/base.html' %}
+
+{% block content %}
+<h2>Annual Leave/Study Leave/Other Dates</h2>
+<h3>Add Annual Leave</h3>
+<form method="post" id="leave-form">
+    {% csrf_token %}
+    <label for="staff_name">Staff Name:</label>
+    <input type="text" id="staff_name" name="staff_name" required>
+    <label for="reason">Reason:</label>
+    <input type="text" id="reason" name="reason">
+    <button type="submit" class="button">Add Leave</button>
+</form>
+<h3>{{ month_name }} {{ year }}</h3>
+<a href="{% url 'annual_leave' %}?year={{ prev_year }}&month={{ prev_month }}" class="button">Previous Month</a>
+<a href="{% url 'annual_leave' %}?year={{ next_year }}&month={{ next_month }}" class="button">Next Month</a>
+<form method="post" id="calendar-form">
+    {% csrf_token %}
+    <input type="hidden" name="staff_name" id="form-staff-name">
+    <input type="hidden" name="reason" id="form-reason">
+    <table id="calendar">
+        <thead>
+            <tr>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+                <th>Sun</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for week in calendar %}
+            <tr>
+                {% for day_info in week %}
+                <td class="{% if day_info.names %}has-leave{% endif %} calendar-day" data-date="{{ day_info.date_str }}">
+                    {% if day_info.day != 0 %}
+                        {{ day_info.day }}
+                        {% for name in day_info.names %}
+                        <br><small>{{ name }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <input type="hidden" name="dates" id="selected-dates">
+</form>
+<script>
+    let isSelecting = false;
+    let startDate = null;
+    let selectedDates = new Set();
+
+    document.addEventListener('mousedown', function(e) {
+        if (e.target.classList.contains('calendar-day') && e.target.dataset.date) {
+            isSelecting = true;
+            startDate = e.target.dataset.date;
+            toggleDate(e.target.dataset.date);
+        }
+    });
+
+    document.addEventListener('mouseover', function(e) {
+        if (isSelecting && e.target.classList.contains('calendar-day') && e.target.dataset.date) {
+            selectRange(startDate, e.target.dataset.date);
+        }
+    });
+
+    document.addEventListener('mouseup', function() {
+        isSelecting = false;
+    });
+
+    function toggleDate(date) {
+        if (selectedDates.has(date)) {
+            selectedDates.delete(date);
+        } else {
+            selectedDates.add(date);
+        }
+        updateSelection();
+    }
+
+    function selectRange(start, end) {
+        const startDate = new Date(start);
+        const endDate = new Date(end);
+        const dates = [];
+        let current = new Date(Math.min(startDate, endDate));
+        const endD = new Date(Math.max(startDate, endDate));
+        while (current <= endD) {
+            dates.push(current.toISOString().split('T')[0]);
+            current.setDate(current.getDate() + 1);
+        }
+        selectedDates = new Set(dates);
+        updateSelection();
+    }
+
+    function updateSelection() {
+        document.querySelectorAll('.calendar-day').forEach(cell => {
+            cell.classList.toggle('selected', selectedDates.has(cell.dataset.date));
+        });
+        document.getElementById('selected-dates').value = Array.from(selectedDates).filter(d => d).join(',');
+    }
+
+    document.getElementById('leave-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const staffName = document.getElementById('staff_name').value;
+        const reason = document.getElementById('reason').value;
+        document.getElementById('form-staff-name').value = staffName;
+        document.getElementById('form-reason').value = reason;
+        document.getElementById('calendar-form').submit();
+    });
+</script>
+<style>
+    .calendar-day {
+        cursor: pointer;
+        user-select: none;
+    }
+    .calendar-day.selected {
+        background-color: #3498db;
+        color: white;
+    }
+    .calendar-day.has-leave {
+        background-color: #e74c3c;
+        color: white;
+    }
+    .calendar-day.selected.has-leave {
+        background-color: #9b59b6;
+    }
+</style>
+{% endblock %}

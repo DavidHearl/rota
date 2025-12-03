@@ -1,0 +1,98 @@
+{% extends 'uhd_rota/base.html' %}
+
+{% block content %}
+<h2>Middle Grade Rota</h2>
+<div>
+    <a href="?person=all&week_offset={{ week_offset }}&edit={% if edit_mode %}false{% else %}true{% endif %}" class="button">{% if edit_mode %}Exit Edit Mode{% else %}Enter Edit Mode{% endif %}</a>
+    <a href="?person=all&week_offset={{ week_offset }}" class="button">All</a>
+    {% for person in people %}
+    <a href="?person={{ person }}&week_offset={{ week_offset }}" class="button">{{ person }}</a>
+    {% endfor %}
+</div>
+{% if edit_mode %}
+<h3>Edit Assignments</h3>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>AM Staff</th>
+                <th>AM Clinic</th>
+                <th>PM Staff</th>
+                <th>PM Clinic</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in days %}
+            <tr>
+                <td>{{ day.name }}</td>
+                <td>
+                    <select name="{{ day.lower_name }}_am_staff">
+                        <option value="">Select Staff</option>
+                        {% for staff in all_staff %}
+                        <option value="{{ staff.id }}">{{ staff.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <select name="{{ day.lower_name }}_am_clinic">
+                        <option value="">Select Clinic</option>
+                        {% for clinic in clinics %}
+                        <option value="{{ clinic.id }}">{{ clinic.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <select name="{{ day.lower_name }}_pm_staff">
+                        <option value="">Select Staff</option>
+                        {% for staff in all_staff %}
+                        <option value="{{ staff.id }}">{{ staff.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <select name="{{ day.lower_name }}_pm_clinic">
+                        <option value="">Select Clinic</option>
+                        {% for clinic in clinics %}
+                        <option value="{{ clinic.id }}">{{ clinic.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="button">Save Assignments</button>
+</form>
+{% endif %}
+<h3>Rota for Week of {{ week_start|date:"M d, Y" }}</h3>
+<a href="{% url 'middle_grade_rota' %}?week_offset={{ prev_week }}&person={{ selected_person }}" class="button">Previous Week</a>
+<a href="{% url 'middle_grade_rota' %}?week_offset={{ next_week }}&person={{ selected_person }}" class="button">Next Week</a>
+<table>
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>AM</th>
+            <th>PM</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for day in days %}
+        <tr>
+            <td>{{ day.name }}</td>
+            <td>
+                {% for assignment in day.am_assignments %}
+                <div class="clinic-pill" style="background-color: {{ assignment.clinic_color }}">{{ assignment.staff.name }}: {{ assignment.clinic.name }}</div><br>
+                {% endfor %}
+            </td>
+            <td>
+                {% for assignment in day.pm_assignments %}
+                <div class="clinic-pill" style="background-color: {{ assignment.clinic_color }}">{{ assignment.staff.name }}: {{ assignment.clinic.name }}</div><br>
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

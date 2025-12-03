@@ -1,0 +1,65 @@
+[
+  {
+    "model": "uhd_rota.staff",
+    "pk": 1,
+    "fields": {
+      "name": "Sophie"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 2,
+    "fields": {
+      "name": "Kat"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 3,
+    "fields": {
+      "name": "Ramsha"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 4,
+    "fields": {
+      "name": "Jess"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 5,
+    "fields": {
+      "name": "Rebecca"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 6,
+    "fields": {
+      "name": "Sarmadd"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 7,
+    "fields": {
+      "name": "Reg1"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 8,
+    "fields": {
+      "name": "Reg2"
+    }
+  },
+  {
+    "model": "uhd_rota.staff",
+    "pk": 9,
+    "fields": {
+      "name": "Reg3"
+    }
+  }
+]

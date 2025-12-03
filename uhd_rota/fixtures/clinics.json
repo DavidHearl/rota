@@ -1,0 +1,107 @@
+[
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 1,
+    "fields": {
+      "name": "Ward"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 2,
+    "fields": {
+      "name": "Diabetes Doctor"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 3,
+    "fields": {
+      "name": "RAC"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 4,
+    "fields": {
+      "name": "SPA"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 5,
+    "fields": {
+      "name": "Admin"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 6,
+    "fields": {
+      "name": "Maternity"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 7,
+    "fields": {
+      "name": "Referals"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 8,
+    "fields": {
+      "name": "T1DM"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 9,
+    "fields": {
+      "name": "T2DM"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 10,
+    "fields": {
+      "name": "Endocrine"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 11,
+    "fields": {
+      "name": "Teaching"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 12,
+    "fields": {
+      "name": "Transition"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 13,
+    "fields": {
+      "name": "Andrology"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 14,
+    "fields": {
+      "name": "Bangor"
+    }
+  },
+  {
+    "model": "uhd_rota.clinic",
+    "pk": 15,
+    "fields": {
+      "name": "YAC"
+    }
+  }
+]
